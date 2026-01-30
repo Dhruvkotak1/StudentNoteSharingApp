@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-center mt-10">
+    <div class="card w-full max-w-lg bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-2xl mb-2">Upload New Note</h2>
+            <p class="text-sm opacity-70 mb-4">File will be stored securely on AWS S3.</p>
+
+            <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+                
+                <div class="form-control w-full mb-4">
+                    <label class="label"><span class="label-text font-bold">Note Title</span></label>
+                    <input type="text" name="title" placeholder="e.g. Unit 3 Cloud Architecture" class="input input-bordered w-full" required />
+                </div>
+
+                <div class="form-control w-full mb-6">
+                    <label class="label"><span class="label-text font-bold">Select File</span></label>
+                    <input type="file" name="file" class="file-input file-input-bordered file-input-primary w-full" required />
+                    <label class="label">
+                        <span class="label-text-alt">Supported: PDF, DOCX, PPT, IMG</span>
+                    </label>
+                </div>
+
+                <div class="card-actions justify-end">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Cancel</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload to Cloud
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

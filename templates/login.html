@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex justify-center items-center h-[70vh]">
+    <div class="card w-96 bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title justify-center text-2xl mb-4">Login</h2>
+            
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="form-control w-full">
+                    <label class="label"><span class="label-text">Username</span></label>
+                    <input type="text" name="username" placeholder="Enter username" class="input input-bordered w-full" required />
+                </div>
+
+                <div class="form-control w-full mt-4">
+                    <label class="label"><span class="label-text">Password</span></label>
+                    <input type="password" name="password" placeholder="Enter password" class="input input-bordered w-full" required />
+                </div>
+
+                <div class="card-actions justify-end mt-6">
+                    <button type="submit" class="btn btn-primary w-full">Login</button>
+                </div>
+            </form>
+
+            <div class="divider">OR</div>
+            <a href="{{ url_for('register') }}" class="btn btn-outline w-full">Create Account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
